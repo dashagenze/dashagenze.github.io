@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Daria Genze, Game Designer</title>
+<meta name="description" content="Game design portfolio as an arcade hall: five machines, five games. Pick a machine to see the game, the solution and the result. In English and Russian.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dashagenze.github.io/"><meta property="og:title" content="Daria Genze, Game Designer"><meta property="og:description" content="Game design portfolio as an arcade hall: five machines, five games. Pick a machine to see the game, the solution and the result. In English and Russian."><meta property="og:image" content="https://dashagenze.github.io/tex/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="tex/fav32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="tex/fav180.png">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="style.css"></head><body data-mode="load">
+<canvas id="hall" aria-hidden="true"></canvas>
+<header><a class="plate" data-cv href="cv/Daria_Genze_Game_Designer_EN.pdf" target="_blank" rel="noopener"><span class="pf nm"><b data-t="name">Daria Genze</b><i data-t="role">Game designer</i></span><span class="pf get"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v15h15v-4M13 4h7v7M20 4l-9 9"/></svg><span><i data-t="cv">Open CV</i></span></span></a>
+<div class="tools"><span class="sh"><button id="talk"><span data-t="talk">Let’s talk</span><span class="mk" aria-hidden="true"><i class="pf"><b></b></i><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2"><circle cx="19" cy="19" r="17"/><circle cx="19" cy="19" r="11"/><path d="M10 16h18M10 22h18"/></svg></span></button></span><button id="snd" class="coin" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/></svg></button><button id="lang" role="switch" aria-checked="false"><span lang="en">EN</span><span lang="ru">RU</span></button></div></header>
+
+<section id="title"><div class="ent"><div class="peek" aria-hidden="true"><img id="me" src="tex/me_s.webp" srcset="tex/me_s.webp 648w, tex/me.webp 1296w" sizes="(max-aspect-ratio:1/1) 92vw, 67vh" alt="" width="648" height="622"><i class="spr pad"></i><i class="spr joy"></i></div>
+<div class="tk"><div class="tb pf"><h1 data-t="name">Daria Genze</h1><p class="role" data-t="folio">Game design portfolio</p></div>
+<div class="stub"><button id="start" class="pf" disabled><span data-t="loading">Loading the hall</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div></div><p id="load" role="status"></p></section>
+
+<nav id="dock" aria-label="Arcade machines"><button id="prev" class="coin" aria-label="Previous machine"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
+<div class="tk" id="tk"><div class="tb pf"><div id="zi"></div><div class="txt"><p id="zc"><svg class="star" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1.5l3 7 7.6.7-5.8 5 1.8 7.5L12 17.7l-6.6 4 1.8-7.5-5.8-5 7.6-.7z"/></svg><span></span><svg class="star" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1.5l3 7 7.6.7-5.8 5 1.8 7.5L12 17.7l-6.6 4 1.8-7.5-5.8-5 7.6-.7z"/></svg></p><h2 id="zn"></h2><p id="zk"></p></div><span id="punch" role="img"><svg class="star" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1.5l3 7 7.6.7-5.8 5 1.8 7.5L12 17.7l-6.6 4 1.8-7.5-5.8-5 7.6-.7z"/></svg></span></div><div class="stub"><button id="play" class="pf"></button><a id="go" class="pf" target="_blank" rel="noopener" hidden><span></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v15h15v-4M13 4h7v7M20 4l-9 9"/></svg></a></div></div>
+<button id="next" class="coin" aria-label="Next machine"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></nav>
+
+<section id="game" aria-label="Match three" hidden><div class="cabinet">
+<aside><div class="who"><canvas id="face" width="96" height="96"></canvas><div class="mv"><span data-t="moves">Moves</span><b id="moves">0</b></div></div>
+<div id="cells"></div>
+<button id="bonus" disabled><i class="ic" style="--k:4"></i><span><b id="bt"></b><small id="bs"></small></span><em id="bar"></em></button>
+<button id="quit" class="alt" data-t="back">Back to the hall</button></aside>
+<div class="screen"><canvas id="board" width="504" height="504" tabindex="0"></canvas><p id="toast" role="status"></p><div id="done" hidden><b data-t="win">All stages collected!</b><button id="dcase" class="go" data-t="see">See the case</button></div></div>
+</div></section>
+
+<section id="dome" aria-label="Under the dome" hidden><div class="cabinet circus"><div id="dslots"></div><div id="dfield"></div>
+<div id="dbar"><canvas id="dface" width="96" height="96"></canvas><div class="bub"><small id="dcount"></small><p id="dsay" role="status"></p></div><div class="dact"><button id="dgo" class="go" hidden></button><button id="dquit" class="alt" data-t="back">Back to the hall</button></div></div>
+</div></section>
+
+<section id="case" role="dialog" aria-modal="true" aria-labelledby="ct" hidden>
+<div id="tabs" role="tablist"></div>
+<div id="glass"><div id="desk" aria-hidden="true"><b class="prog"><i></i><span></span></b><b class="prog"><i></i><span></span></b><b class="prog"><i></i><span></span></b><em id="cur"></em></div><div id="pane"><i id="rim"></i><figure id="tube"><video id="reel" muted playsinline></video><img id="still" alt="" hidden><canvas id="snow" width="96" height="54" hidden></canvas><div id="score" hidden></div><div id="wait" role="status" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption id="osd"></figcaption><a id="live" target="_blank" rel="noopener" hidden><span></span> <i aria-hidden="true">↗</i></a><button id="vs" hidden>♪</button><div id="win"><i class="pi"></i><b>TulaHack RPG</b><span></span><button id="wx" tabindex="-1" aria-hidden="true">×</button></div></figure>
+<div id="keys" role="group"></div><article id="page"></article><i id="claw"></i></div>
+<canvas id="drape"></canvas><div id="boot" aria-hidden="true" hidden><div><i></i><b></b></div></div></div>
+<img id="front" alt="" hidden><b id="mq" hidden></b><button id="stick" data-d="0" hidden><i></i><span></span></button><div id="rl" class="reds" hidden><button data-d="-1"></button><span></span><button data-d="-1"></button></div><div id="rr" class="reds" hidden><button data-d="1"></button><span></span><button data-d="1"></button></div><button id="bk" class="side" hidden><i></i><span></span><i></i></button><button id="fw" class="side" hidden><i></i><span></span><i></i></button>
+<div class="corner"><button id="again" data-t="again">Play again</button><button id="cx" aria-label="Close">×</button></div></section>
+
+<section id="card" role="dialog" aria-modal="true" aria-labelledby="kt" hidden><div class="tk pass"><div class="tb pf"><button id="kx" class="coin" aria-label="Close">×</button><h2 id="kt" data-t="talk">Let’s talk</h2>
+<p><a href="https://t.me/genze94">Telegram @genze94</a></p><p><a href="mailto:dashagenze94@gmail.com">dashagenze94@gmail.com</a></p></div>
+<div class="stub"><a class="pf" data-cv href="cv/Daria_Genze_Game_Designer_EN.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v15h15v-4M13 4h7v7M20 4l-9 9"/></svg><span data-t="cv">Open CV</span></a></div></div></section>
+<section id="cv" role="dialog" aria-modal="true" aria-labelledby="cvs" hidden><div class="bar"><button id="cvz" class="coin" aria-label="Zoom">+</button><a id="cvs" class="pf" download data-t="getcv">Download PDF</a><button id="vx" class="coin" aria-label="Close">×</button></div><div id="leaf"></div></section>
+<script src="lib/three.min.js"></script>
+<script src="load.js"></script><script src="match3.js"></script><script src="hall.js"></script><script src="icons.js"></script><script src="text.js"></script><script src="game.js"></script><script src="dome.js"></script><script src="app.js"></script>
+</body></html>
