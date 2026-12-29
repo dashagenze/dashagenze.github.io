@@ -31,9 +31,9 @@ header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:spac
 .mk svg{position:absolute;left:-7px;top:9px;width:34px;height:34px;opacity:0;color:#8f1c38}#talk:is(:hover,:focus-visible) svg{opacity:.9;animation:stamp .22s .05s backwards cubic-bezier(.3,1.5,.5,1)}@keyframes stamp{from{opacity:0;transform:scale(2)}}
 #snd[aria-pressed=false]{background:#7d4a63;border-color:#4b2340;color:#ffe9d2;box-shadow:inset 0 0 0 3px #99637b,0 4px 0 #33142b,0 8px 14px #0007}#snd[aria-pressed=false] svg{opacity:.55}
 /* язык: переключатель с жетоном */
-#lang{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;width:98px;height:46px;min-height:0;padding:0;border:3px solid #4b2340;border-radius:23px;background:#7d4a63;box-shadow:inset 0 4px 6px #33142b99,0 4px 0 #33142b,0 8px 14px #0007;font:800 15px Nunito,sans-serif;color:#ffe9d2}#lang:hover{background:#8a5570}#lang:active{border-color:#4b2340}
-#lang::before{content:"";position:absolute;left:-1px;top:-1px;width:42px;height:42px;border:3px solid #a8641c;border-radius:50%;background:radial-gradient(circle at 34% 28%,#f7e2a6,#eeb245 46%,#cb8126);box-shadow:inset 0 0 0 2px #f2d088;transition:translate .25s cubic-bezier(.3,1.3,.5,1)}#lang[aria-checked=true]::before{translate:52px 0}
-#lang span{position:relative;transition:color .2s}#lang span:first-child{translate:-4px 0}#lang span:last-child{translate:4px 0}#lang[aria-checked=false] span:first-child,#lang[aria-checked=true] span:last-child{color:var(--tink)}
+#lang{--d:46px;position:relative;width:98px;height:var(--d);min-height:0;padding:0;border:3px solid #4b2340;border-radius:23px;background:#7d4a63;box-shadow:inset 0 4px 6px #33142b99,0 4px 0 #33142b,0 8px 14px #0007;font:800 15px Nunito,sans-serif;color:#ffe9d2}#lang:hover{background:#8a5570}#lang:active{border-color:#4b2340}
+#lang::before{content:"";box-sizing:border-box;position:absolute;left:-3px;top:-3px;width:var(--d);height:var(--d);border:3px solid #a8641c;border-radius:50%;background:radial-gradient(circle at 34% 28%,#f7e2a6,#eeb245 46%,#cb8126);box-shadow:inset 0 0 0 2px #f2d088;transition:translate .25s cubic-bezier(.3,1.3,.5,1)}#lang[aria-checked=true]::before{translate:52px 0}
+/* надписи стоят в тех же кругах, куда приезжает жетон */#lang span{position:absolute;top:-3px;width:var(--d);height:var(--d);display:grid;place-items:center;transition:color .2s}#lang span:first-child{left:-3px}#lang span:last-child{right:-3px}#lang[aria-checked=false] span:first-child,#lang[aria-checked=true] span:last-child{color:var(--tink)}
 body[data-mode=load] .plate,body[data-mode=title] .plate{visibility:hidden}
 /* билет: корпус с перфорацией и отрывной корешок, под ним ещё два билета. Все размеры в em, 1em = 16px при высоте 160px */
 .tk{position:relative;display:flex;filter:drop-shadow(0 5px 0 #2a0c2699) drop-shadow(0 14px 22px #0007);color:var(--tink)}
@@ -108,7 +108,7 @@ aside{width:272px;display:flex;flex-direction:column;gap:9px}
 @media(max-aspect-ratio:1/1) and (min-width:700px){.plate{display:flex}header{justify-content:space-between}#dock,.pass{zoom:1.35}}
 @media(max-width:400px){#talk{gap:7px;padding:0 5px 0 9px;font-size:14.5px}}
 /* самый узкий телефон: шапка в один ряд без наездов */
-@media(max-width:350px){header{padding:12px 8px}.tools{gap:6px}#talk{height:42px;gap:4px;padding:0 3px 0 7px;font-size:13.5px}.tools .coin{width:42px;height:42px}#lang{width:84px;height:42px}#lang::before{width:38px;height:38px}#lang[aria-checked=true]::before{translate:42px 0}#card h2{font-size:17px}#kx{right:10px;top:10px}
+@media(max-width:350px){header{padding:12px 8px}.tools{gap:6px}#talk{height:42px;gap:4px;padding:0 3px 0 7px;font-size:13.5px}.tools .coin{width:42px;height:42px}#lang{--d:42px;width:84px}#lang[aria-checked=true]::before{translate:42px 0}#card h2{font-size:17px}#kx{right:10px;top:10px}
  #dock>.coin{top:13px;left:10px;width:42px;height:42px}#dock>#next{right:10px}#tk .tb{padding-inline:54px}#zn{font-size:15.5px}#zk{margin:0 -42px}}
 /* узкая шапка с именем: «Открыть резюме» остаётся значком; планшет стоя чуть плотнее */
 @media(max-width:760px){.plate .get>span{grid-template-columns:0fr!important}.plate .get i{padding:0!important}}
